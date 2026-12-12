@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.4](https://github.com/arlequins/knowledge-agent/compare/v0.5.3...v0.5.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** patch web and transitive dependencies ([#38](https://github.com/arlequins/knowledge-agent/issues/38)) ([e1a70a9](https://github.com/arlequins/knowledge-agent/commit/e1a70a90d469e5930403edd90ee3a0dc92e7c027))
+
 ## [0.5.3](https://github.com/arlequins/knowledge-agent/compare/v0.5.2...v0.5.3) (2026-11-09)
 
 
