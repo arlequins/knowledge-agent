@@ -1,11 +1,11 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import config from "../config/local-model-comparison.json" with {
+  type: "json",
+};
 import { repeatedNgrams, repeatedSentences } from "./tuning-quality.mjs";
 
 const root = resolve(import.meta.dirname, "..");
-const config = JSON.parse(
-  await readFile(resolve(root, "config/local-model-comparison.json"), "utf8"),
-);
 if (config.version !== 1) throw new Error("Unsupported comparison config");
 const baseUrl = (
   process.env.MLX_BASE_URL ?? "http://127.0.0.1:8000/v1"
@@ -13,6 +13,10 @@ const baseUrl = (
 const modelServerUrl = new URL(baseUrl);
 if (
   modelServerUrl.protocol !== "http:" ||
+  modelServerUrl.username ||
+  modelServerUrl.password ||
+  modelServerUrl.search ||
+  modelServerUrl.hash ||
   (modelServerUrl.hostname !== "127.0.0.1" &&
     modelServerUrl.hostname !== "localhost")
 )
