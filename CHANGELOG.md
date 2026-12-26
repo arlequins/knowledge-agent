@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.5](https://github.com/arlequins/knowledge-agent/compare/v0.5.4...v0.5.5) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** address dependency security alerts ([#40](https://github.com/arlequins/knowledge-agent/issues/40)) ([c632960](https://github.com/arlequins/knowledge-agent/commit/c6329601a3106fc2205fa197d2326215cf45974c))
+* **deps:** secure remaining dependencies ([#43](https://github.com/arlequins/knowledge-agent/issues/43)) ([298e798](https://github.com/arlequins/knowledge-agent/commit/298e798a2ef772b8c7214bdd41504ce06ae674d2))
+* **security:** constrain local model evaluation inputs ([#42](https://github.com/arlequins/knowledge-agent/issues/42)) ([5a2e95e](https://github.com/arlequins/knowledge-agent/commit/5a2e95e276d24a21f93adc750975dc0c34e1ba10))
+
 ## [0.5.4](https://github.com/arlequins/knowledge-agent/compare/v0.5.3...v0.5.4) (2026-12-12)
 
 
