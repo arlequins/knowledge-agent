@@ -10,7 +10,7 @@ describe("authUserFromGoogleCredential", () => {
     expect(
       authUserFromGoogleCredential(
         credential({
-          email: "tiret.rouge@gmail.com",
+          email: "owner@example.com",
           exp: 2_000,
           name: "테스트 사용자",
           sub: "google-subject",
@@ -20,7 +20,7 @@ describe("authUserFromGoogleCredential", () => {
     ).toMatchObject({
       expired: false,
       profile: {
-        email: "tiret.rouge@gmail.com",
+        email: "owner@example.com",
         name: "테스트 사용자",
         sub: "google-subject",
       },
