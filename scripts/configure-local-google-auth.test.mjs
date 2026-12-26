@@ -7,7 +7,7 @@ test("configures Google auth and a single normalized email", () => {
     "OIDC_ISSUER_URL=http://localhost:5556\nAUTH_PROVIDER=oidc\nNEXT_PUBLIC_AUTH_PROVIDER=oidc\n",
     {
       clientId: "123-example.apps.googleusercontent.com",
-      email: "Tiret.Rouge@Gmail.com",
+      email: "owner@example.com",
     },
   );
   assert.match(
@@ -19,7 +19,7 @@ test("configures Google auth and a single normalized email", () => {
     /^OIDC_AUDIENCE=123-example\.apps\.googleusercontent\.com$/m,
   );
   assert.match(configured, /^AUTH_PROVIDER=google$/m);
-  assert.match(configured, /^AUTH_ALLOWED_EMAILS=tiret\.rouge@gmail\.com$/m);
+  assert.match(configured, /^AUTH_ALLOWED_EMAILS=owner@example\.com$/m);
   assert.match(configured, /^NEXT_PUBLIC_AUTH_PROVIDER=google$/m);
   assert.match(
     configured,
@@ -31,7 +31,7 @@ test("rejects invalid client ids and email addresses", () => {
   assert.throws(() =>
     configureGoogleAuthEnv("", {
       clientId: "not-a-google-client",
-      email: "tiret.rouge@gmail.com",
+      email: "owner@example.com",
     }),
   );
   assert.throws(() =>

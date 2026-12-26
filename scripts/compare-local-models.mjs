@@ -85,11 +85,11 @@ for (const model of models) {
       request.chat_template_kwargs = { enable_thinking: model.thinking };
     // Prompts from the checked-in evaluation config are intentionally sent only
     // to the loopback-only MLX endpoint validated above.
-    // lgtm[js/file-access-to-http]
     const response = await fetch(`${modelServerUrl}/chat/completions`, {
       body: JSON.stringify(request),
       headers: { "content-type": "application/json" },
       method: "POST",
+      redirect: "error",
       signal: AbortSignal.timeout(300_000),
     });
     if (!response.ok)
